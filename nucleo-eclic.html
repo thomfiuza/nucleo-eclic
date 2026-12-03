@@ -3209,6 +3209,7 @@ body.dark .coordinate-card .axis{stroke:var(--ink)}
     marcarLinksPDF();
   }
   function ajustarTextosBib(temPdf) {
+    if (typeof document === 'undefined') return;
     var intro = $('#bib-intro'), pm = $('#bib-manuais-p'), pmod = $('#bib-modelos-p');
     if (!intro || !pm || !pmod) return;
     if (temPdf) return; /* os textos do HTML já valem para o caso com os arquivos */
@@ -3225,7 +3226,8 @@ body.dark .coordinate-card .axis{stroke:var(--ink)}
     $$('a[data-arq]').forEach(function (a) {
       if (a._checado) return; a._checado = true;
       checarArquivo(uri(a.getAttribute('data-arq'))).then(function (ok) {
-        if (ok) return;
+        /* o link pode ter sido trocado por outra renderização, ou a página já ter sido fechada */
+        if (ok || !a.parentNode || typeof document === 'undefined') return;
         var s = document.createElement('span'); s.className = 'bib-link off'; s.textContent = (a.getAttribute('data-rot') || 'PDF') + ' fora deste site';
         a.parentNode.replaceChild(s, a);
       });
