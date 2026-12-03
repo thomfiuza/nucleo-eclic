@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Núcleo · E-CLIC — Documentos, Cadastro, Horas e Despesas, Planejamento</title>
+<meta name="description" content="Portal de estudo do E-CLIC (SAPROD): 18 tópicos, 70 questões, vocabulário, gerador de planilhas e os manuais dos módulos de Documentos, Cadastro, Horas e Despesas e Planejamento.">
+<meta name="author" content="Thomaz Fiuza">
+<meta name="theme-color" content="#f5f0e7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Núcleo · E-CLIC">
+<meta property="og:description" content="Um documento de cada vez: sala de estudo, laboratório de planilhas, simulado e tira-dúvidas dos módulos do E-CLIC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23f5f0e7'/%3E%3Ccircle cx='18' cy='18' r='12' fill='none' stroke='%2320251f' stroke-width='2.5'/%3E%3Ccircle cx='25' cy='12' r='6.5' fill='%23d4643f'/%3E%3Ccircle cx='8' cy='29' r='2.5' fill='%23e3b950'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-extra.css">
+</head>
+<body data-mod="doc">
+<a class="skip" href="#estudo">Pular para a sala de estudo</a>
+<div class="paper-noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#inicio" aria-label="Ir ao início">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Núcleo<small>E-CLIC · SAPROD</small></span>
+    </a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a class="active" href="#inicio">Hoje</a>
+      <a href="#trilhas">Trilhas</a>
+      <a href="#estudo">Estudar</a>
+      <a href="#simulado">Simulado</a>
+      <a href="#duvidas">Tira-dúvidas</a>
+      <a href="#glossario">Vocabulário</a>
+      <a href="#biblioteca">Biblioteca</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Tema claro ou escuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.91-.1-1.35A7 7 0 0 1 12.35 3.1C12.23 3.05 12.12 3 12 3Z"/></svg>
+      </button>
+      <div class="mini-progress" title="Tópicos estudados">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle id="progress-ring" cx="20" cy="20" r="16"/></svg>
+        <span><span id="progress-number">0%</span><small id="progress-detail">0 de 0</small></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= herói ================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> <b id="hero-etapa">Etapa 02 de 07</b></p>
+      <h1>Um documento<br>de <em>cada vez.</em></h1>
+      <p class="hero-lead">Documentos, Cadastro, Horas e Despesas e Planejamento: os manuais do E-CLIC estão aqui em dezoito tópicos, com passo a passo, planilhas de carga e setenta questões para treinar. Estude na ordem da implantação ou vá direto ao que travou.</p>
+      <div class="hero-actions">
+        <button class="primary-button" id="continuar">Continuar de onde parei <span>↗</span></button>
+        <button class="text-button" data-open-planner>Ver as sete etapas <span>→</span></button>
+      </div>
+      <div class="today-note">
+        <span class="note-tape"></span>
+        <strong>Para hoje</strong>
+        <ul id="para-hoje"></ul>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <div class="coordinate-card">
+        <div class="card-label">registro → arquivo → fluxo → emissão</div>
+        <svg viewBox="0 0 420 360">
+          <defs><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".12"/></filter></defs>
+          <g class="grid-lines"><path d="M60 20v320M120 20v320M180 20v320M240 20v320M300 20v320M360 20v320M20 60h380M20 120h380M20 180h380M20 240h380M20 300h380"/></g>
+          <path class="doc-sheet" d="M36 56h150l30 30v236H36z" filter="url(#shadow)"/>
+          <path class="doc-fold" d="M186 56v30h30"/>
+          <text class="doc-code" x="56" y="108">SKBSES001-01-1-EL</text>
+          <text class="doc-code" x="56" y="126">ARR-0001</text>
+          <g class="doc-lines"><path d="M56 156h140M56 180h140M56 204h96"/><path class="hl" d="M56 228h120"/></g>
+          <text class="doc-rev" x="56" y="297">código · revisão</text>
+          <rect class="rev-badge" x="150" y="282" width="52" height="22" rx="11"/>
+          <text class="rev-txt" x="176" y="297" text-anchor="middle">REV 0</text>
+          <path class="flow-arrow soft" d="M224 90h52"/>
+          <path class="flow-arrow soft" d="m268 84 8 6-8 6"/>
+          <rect class="logic-node" x="290" y="70" width="110" height="40" rx="20" filter="url(#shadow)"/>
+          <text class="node-txt" x="345" y="94" text-anchor="middle">verificar</text>
+          <path class="flow-arrow" d="M345 114v24"/>
+          <path class="flow-arrow" d="m339 131 6 7 6-7"/>
+          <rect class="logic-node accent" x="290" y="146" width="110" height="40" rx="20" filter="url(#shadow)"/>
+          <text class="node-txt" x="345" y="170" text-anchor="middle">aprovar</text>
+          <path class="flow-arrow" d="M345 190v24"/>
+          <path class="flow-arrow" d="m339 207 6 7 6-7"/>
+          <rect class="logic-node" x="290" y="222" width="110" height="40" rx="20" filter="url(#shadow)"/>
+          <text class="node-txt" x="345" y="246" text-anchor="middle">emitir</text>
+          <path class="flow-arrow" d="M345 266v18"/>
+          <path class="flow-arrow" d="m339 277 6 7 6-7"/>
+          <rect class="doc-sheet" x="300" y="292" width="90" height="36" rx="4"/>
+          <text class="doc-code" x="345" y="315" text-anchor="middle">GRD</text>
+        </svg>
+        <div class="visual-caption"><span>01</span> O documento é o registro; o arquivo é o conteúdo. O fluxo é o que acontece entre um e outro: atividade, prazo, checklist, assinatura e guia de remessa.</div>
+      </div>
+      <div class="floating-chip chip-one">70 questões</div>
+      <div class="floating-chip chip-two">planilhas prontas</div>
+    </div>
+  </section>
+
+  <!-- ================= trilhas ================= -->
+  <section class="cycle-section" id="trilhas">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> A implantação</p><h2>Uma etapa de cada vez.</h2></div>
+      <p>Sete etapas, do kick-off à operação assistida. A etapa atual é a que você define: clique nos números para mudar e o "Para hoje" se ajusta.</p>
+    </div>
+    <div class="cycle-track">
+      <article class="cycle active" id="ciclo-atual"></article>
+      <article class="cycle muted" id="ciclo-prox"></article>
+      <article class="cycle muted" id="ciclo-depois"></article>
+    </div>
+  </section>
+
+  <!-- ================= sala de estudo ================= -->
+  <section class="study-section" id="estudo">
+    <div class="section-heading study-title">
+      <div><p class="eyebrow"><span></span> Sala de estudo</p><h2>Por onde vamos hoje?</h2></div>
+      <div class="subject-switch" id="mod-switch" role="tablist" aria-label="Módulo"></div>
+    </div>
+    <div class="week-tabs" id="topic-tabs" role="tablist" aria-label="Tópicos do módulo"></div>
+    <div class="lesson-shell">
+      <aside class="lesson-index">
+        <p>Neste tópico</p>
+        <div class="views-row" id="views-row">
+          <button class="view-link" data-view="conceito"><span>01</span>O conceito</button>
+          <button class="view-link" data-view="passo"><span>02</span>Passo a passo</button>
+          <button class="view-link" data-view="planilha"><span>03</span>Planilhas</button>
+          <button class="view-link" data-view="duvidas"><span>04</span>Dúvidas<b id="qcount"></b></button>
+          <button class="view-link lab-link" id="view-lab-btn" data-view-lab="csv"><span>05</span>Laboratório</button>
+        </div>
+        <div class="qlist" id="seclist"></div>
+        <div class="index-note" id="index-note"><strong>Dica</strong><p>Explique em voz alta. Se travar, você achou o ponto a revisar.</p></div>
+      </aside>
+      <article class="lesson-content">
+        <div class="view" id="view-conceito"></div>
+        <div class="view" id="view-passo"></div>
+        <div class="view" id="view-planilha"></div>
+        <div class="view" id="view-duvidas"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= simulado ================= -->
+  <section class="sim-section" id="simulado">
+    <div class="sim-copy">
+      <p class="eyebrow"><span></span> Ensaio sem pressão</p>
+      <h2>Simulado é ensaio,<br>não sentença.</h2>
+      <p>Setenta questões de múltipla escolha, cada uma com justificativa e a pista de onde se erra. Sete modos: revisão rápida, um por módulo, completo e misto. O sorteio muda a cada vez e a correção vem no fim, com atalho para o tópico de cada questão.</p>
+      <div class="sim-features"><span>revisão · 10</span><span>completo · 30</span><span>misto · 12</span><span>novo sorteio sem repetir o anterior</span><span>sem cronômetro</span></div>
+      <button class="primary-button" id="start-sim">Montar um simulado <span>↗</span></button>
+    </div>
+    <div class="sim-card">
+      <span class="sim-stamp">modo treino</span>
+      <p>Seus últimos ensaios</p>
+      <div class="sim-rows" id="sim-rows"></div>
+      <div class="sim-quote">“Errar aqui é descobrir onde estudar.”</div>
+    </div>
+  </section>
+
+  <!-- ================= tira-dúvidas ================= -->
+  <section class="duv-section" id="duvidas">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> Tira-dúvidas</p><h2>Travou? Pergunte.</h2></div>
+      <p>Escreva a dúvida e, se quiser, cole o print da tela. Ela fica guardada neste navegador: copie o texto e envie ao administrador do sistema ou ao suporte.</p>
+    </div>
+    <p class="duv-modo"><span class="stamp">sem login</span> Nada sai do seu navegador. As respostas abaixo vêm dos manuais e do FAQ público do E-CLIC.</p>
+    <div class="duv-grid">
+      <form class="duv-form" id="duv-form" novalidate>
+        <div class="duv-linha">
+          <label>Módulo<select id="duv-disc"></select></label>
+          <label>Tópico<select id="duv-top"></select></label>
+        </div>
+        <p class="duv-roteiro" id="duv-roteiro" hidden></p>
+        <label class="duv-rot" for="duv-texto">Sua dúvida</label>
+        <div class="duv-caixa" id="duv-caixa">
+          <textarea id="duv-texto" rows="5" maxlength="2000" placeholder="Escreva o que não entendeu: a tela, o passo e a mensagem que apareceu. Se preferir, cole aqui o print (Ctrl + V)."></textarea>
+          <div class="duv-print" id="duv-print" hidden>
+            <img id="duv-img" alt="Prévia do print">
+            <div><p id="duv-img-info"></p><p class="duv-cuidado">A imagem não é enviada: ela serve só para você conferir o print antes de copiar o texto da dúvida.</p><button type="button" class="ghost" id="duv-tira">Remover imagem</button></div>
+          </div>
+        </div>
+        <div class="duv-acoes">
+          <label class="ghost duv-anexo">Anexar imagem<input type="file" id="duv-arquivo" accept="image/*" hidden></label>
+          <span class="duv-conta" id="duv-conta">0/2000</span>
+          <button class="primary-button" id="duv-enviar" type="submit">Guardar dúvida <span>→</span></button>
+        </div>
+        <p class="duv-msg" id="duv-msg" role="status" aria-live="polite"></p>
+        <p class="duv-aviso">Sem login e sem nome. A dúvida não é enviada para lugar nenhum: use "Copiar texto" ou "Abrir no e-mail" na lista ao lado.</p>
+      </form>
+      <div class="duv-lista">
+        <div class="duv-lista-topo"><h3>Dúvidas respondidas <small id="duv-total"></small></h3><input type="search" id="duv-busca" placeholder="Buscar: check-out, janela de horas, senha…" aria-label="Buscar nas dúvidas respondidas"></div>
+        <div class="duv-filtros" id="duv-filtros" role="group" aria-label="Filtrar por módulo"></div>
+        <div id="duv-minhas"></div>
+        <div id="duv-itens"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= vocabulário ================= -->
+  <section class="gloss-section" id="glossario">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> Vocabulário</p><h2>O nome de cada coisa.</h2></div>
+      <p>Os termos dos manuais, com onde aparecem e com o que não confundir. Clique em um termo para abrir a ficha completa.</p>
+    </div>
+    <div class="vocab">
+      <div class="vocab-top"><input type="search" id="vocab-busca" placeholder="Buscar termo: revisão, GRD, aprovador, OData…" aria-label="Buscar no vocabulário"><small id="vocab-total"></small></div>
+      <div class="vocab-grupos" id="vocab-grupos" role="group" aria-label="Filtrar por grupo"></div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= biblioteca ================= -->
+  <section class="bib-section" id="biblioteca">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> Biblioteca</p><h2>Manuais, modelos e leituras.</h2></div>
+      <p>Os quatro PDFs do projeto, os cinco CSVs de exemplo e os textos do blog do E-CLIC que explicam o porquê de cada controle.</p>
+    </div>
+    <h3 class="bib-sub">Manuais</h3>
+    <p>Abra o PDF para conferir a tela original. As páginas citadas em cada tópico são as da revisão indicada.</p>
+    <div class="bib-grid" id="bib-manuais"></div>
+    <h3 class="bib-sub">Modelos de planilha</h3>
+    <p>Os arquivos com "Baixar CSV" são os que vieram do projeto. Os demais são montados a partir das colunas descritas nos manuais: confira no sistema antes de usar.</p>
+    <div class="bib-grid" id="bib-modelos"></div>
+    <h3 class="bib-sub">Listas do projeto</h3>
+    <p>As duas listas que aparecem nos filtros do E-CLIC. Use a busca para conferir se um valor já existe antes de cadastrar outro.</p>
+    <div class="listas">
+      <div class="lista-box">
+        <h4>Disciplinas <small id="total-disc"></small></h4>
+        <p>Arquivo <code>modelos/DISCIPLINAS.csv</code>.</p>
+        <input type="search" class="lista-busca" id="busca-disc" placeholder="Filtrar disciplinas…" aria-label="Filtrar disciplinas">
+        <div class="chips" id="chips-disc"></div>
+      </div>
+      <div class="lista-box">
+        <h4>Tipos de documento <small id="total-tipos"></small></h4>
+        <p>Arquivo <code>modelos/TIPO DOCUMENTO.csv</code>.</p>
+        <input type="search" class="lista-busca" id="busca-tipos" placeholder="Filtrar tipos de documento…" aria-label="Filtrar tipos de documento">
+        <div class="chips" id="chips-tipos"></div>
+      </div>
+    </div>
+    <h3 class="bib-sub">Leituras</h3>
+    <p>Textos públicos do E-CLIC e da Profits Consulting sobre controle de versão, conformidade e gestão da informação de engenharia.</p>
+    <div class="leituras" id="bib-leituras"></div>
+  </section>
+</main>
+
+<a class="duv-flutuante" href="#duvidas" aria-label="Ir para o tira-dúvidas">Tira-dúvidas</a>
+
+<footer class="page-footer">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Núcleo<small>E-CLIC · SAPROD</small></span></div>
+  <p class="creditos">Estudo independente de <b>Thomaz Fiuza</b> sobre o E-CLIC, da Profits Consulting. Não é documentação oficial: confirme no manual e no sistema antes de alterar uma configuração.</p>
+  <div class="rodape-links">
+    <a href="https://github.com/thomfiuza" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://e-clic.net/" target="_blank" rel="noopener">e-clic.net</a>
+    <a href="mailto:suporte@profitsconsulting.com.br">Suporte</a>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<!-- ================= diálogos ================= -->
+<dialog id="planner-dialog" aria-labelledby="planner-titulo">
+  <button class="dialog-close" data-close-dialog aria-label="Fechar">×</button>
+  <p class="eyebrow"><span></span> Visão da implantação</p>
+  <h2 id="planner-titulo">As sete etapas</h2>
+  <p style="color:var(--muted);font-size:13px;margin:0">A etapa atual é a que você escolheu. Clique em uma etapa para defini-la como atual: o "Para hoje" e a trilha mudam junto.</p>
+  <div class="planner-grid sete" id="planner-grid"></div>
+</dialog>
+
+<dialog id="termo-dialog" class="ideia-dialog termo-dialog" aria-labelledby="termo-titulo">
+  <button class="dialog-close" data-close-dialog aria-label="Fechar">×</button>
+  <div id="termo-corpo"></div>
+</dialog>
+
+<dialog id="lab-dialog" class="lab-dialog" aria-labelledby="lab-titulo">
+  <button class="dialog-close" data-close-dialog aria-label="Fechar">×</button>
+  <p class="eyebrow"><span></span> Laboratório</p>
+  <h2 id="lab-titulo">Ferramentas de apoio</h2>
+  <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Ferramentas do laboratório">
+    <button data-lab="csv" role="tab">Gerador de planilhas</button>
+    <button data-lab="codigo" role="tab">Leitor de código</button>
+    <button data-lab="indicadores" role="tab">Indicadores</button>
+    <button data-lab="janela" role="tab">Janela de horas</button>
+  </div>
+  <div class="lab-pane" id="lab-csv"></div>
+  <div class="lab-pane" id="lab-codigo"></div>
+  <div class="lab-pane" id="lab-indicadores"></div>
+  <div class="lab-pane" id="lab-janela"></div>
+</dialog>
+
+<dialog id="sim-dialog" class="sim-dialog" aria-labelledby="sim-titulo">
+  <button class="dialog-close" data-close-dialog aria-label="Fechar">×</button>
+  <div id="sim-setup">
+    <p class="eyebrow"><span></span> Simulado</p>
+    <h2 id="sim-titulo">Que ensaio você quer hoje?</h2>
+    <div class="sim-opts" id="sim-opts"></div>
+    <label class="chk"><input type="checkbox" id="sim-so-material"> Só o que tem manual (sem as questões de prévia do Planejamento)</label>
+    <p class="insight" id="sim-msg" hidden></p>
+    <button class="primary-button" id="begin-quiz">Começar <span>→</span></button>
+  </div>
+  <div id="quiz-area" hidden>
+    <div class="quiz-progress"><span id="quiz-label">Questão 1</span><i><b id="quiz-bar"></b></i></div>
+    <p class="quiz-topic" id="quiz-topic"></p>
+    <div id="quiz-q"></div>
+    <div class="q-actions"><button class="primary-button" id="next-question" disabled>Próxima <span>→</span></button></div>
+  </div>
+  <div id="quiz-result" hidden>
+    <span class="result-mark" id="result-mark">0</span>
+    <p class="eyebrow" style="margin-top:18px"><span></span> Resultado comentado</p>
+    <h2><span id="quiz-score">0</span> de <span id="quiz-total">0</span> · nota <span id="quiz-nota">0</span></h2>
+    <p id="quiz-message" style="color:var(--muted)"></p>
+    <div id="quiz-review"></div>
+    <div class="q-actions"><button class="primary-button" id="sim-again">Sortear outro <span>↻</span></button><button class="ghost" data-close-dialog>Voltar aos estudos</button></div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;max-width:720px;margin:auto">Este portal precisa de JavaScript para montar a sala de estudo, o simulado e o laboratório. Os manuais em PDF e os modelos em CSV continuam acessíveis em <code>docs/</code> e <code>modelos/</code>.</p></noscript>
+
+<script src="assets/data-projeto.js"></script>
+<script src="assets/data-documentos.js"></script>
+<script src="assets/data-cadastro.js"></script>
+<script src="assets/data-horas.js"></script>
+<script src="assets/data-planejamento.js"></script>
+<script src="assets/data-quiz.js"></script>
+<script src="assets/data-duvidas.js"></script>
+<script src="assets/data-glossario.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
