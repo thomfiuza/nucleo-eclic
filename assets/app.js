@@ -590,7 +590,7 @@
     var tpls = P.templates.filter(function (t) { return t.arquivo; });
     $('#bib-modelos').innerHTML = tpls.map(function (t) {
       return '<article class="bib-card ' + t.modulo + '"><small>' + esc(t.origem) + '</small><b>' + esc(t.nome) + '</b><p><code>' + esc(t.cabecalho) + '</code></p>' +
-        '<a class="bib-link" href="' + uri(t.arquivo) + '" download>Baixar CSV</a> <button class="bib-link" data-open-lab="csv" data-tpl="' + t.id + '">Abrir no gerador</button></article>';
+        '<a class="bib-link" href="' + uri(t.arquivo) + '" download data-arq="' + esc(t.arquivo) + '" data-rot="CSV">Baixar CSV</a> <button class="bib-link" data-open-lab="csv" data-tpl="' + t.id + '">Abrir no gerador</button></article>';
     }).join('');
     $('#bib-leituras').innerHTML = P.leituras.map(function (l) {
       return '<div class="leitura"><div><small>' + esc(l.fonte) + '</small><b>' + esc(l.t) + '</b><p>' + esc(l.resumo) + '</p></div><a href="' + esc(l.url) + '" target="_blank" rel="noopener">Abrir ↗</a></div>';
@@ -612,7 +612,7 @@
       if (a._checado) return; a._checado = true;
       checarArquivo(uri(a.getAttribute('data-arq'))).then(function (ok) {
         if (ok) return;
-        var s = document.createElement('span'); s.className = 'bib-link off'; s.textContent = 'PDF fora deste site';
+        var s = document.createElement('span'); s.className = 'bib-link off'; s.textContent = (a.getAttribute('data-rot') || 'PDF') + ' fora deste site';
         a.parentNode.replaceChild(s, a);
       });
     });
