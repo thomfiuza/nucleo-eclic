@@ -598,9 +598,18 @@
     $('#total-disc').textContent = P.disciplinas.length + ' valores';
     $('#total-tipos').textContent = P.tiposDoc.length + ' valores';
     renderChips('disc', P.disciplinas); renderChips('tipos', P.tiposDoc);
+    checarArquivo(uri(P.manuais[0].arq)).then(ajustarTextosBib);
     $('#busca-disc').addEventListener('input', function () { renderChips('disc', P.disciplinas, this.value); });
     $('#busca-tipos').addEventListener('input', function () { renderChips('tipos', P.tiposDoc, this.value); });
     marcarLinksPDF();
+  }
+  function ajustarTextosBib(temPdf) {
+    var intro = $('#bib-intro'), pm = $('#bib-manuais-p'), pmod = $('#bib-modelos-p');
+    if (!intro || !pm || !pmod) return;
+    if (temPdf) return; /* os textos do HTML já valem para o caso com os arquivos */
+    intro.textContent = 'Os quatro manuais do projeto, os modelos de planilha e os textos do blog do E-CLIC que explicam o porquê de cada controle. Os PDFs e os CSVs não são publicados neste site.';
+    pm.textContent = 'As páginas citadas em cada tópico são as da revisão indicada. Os PDFs não são publicados: use o manual que você tem do projeto.';
+    pmod.textContent = 'Os modelos não são publicados, mas o gerador do laboratório monta todos eles com os cabeçalhos dos arquivos do projeto e dos manuais. Confira no sistema antes de usar.';
   }
   function renderChips(id, lista, busca) {
     var q = (busca || '').trim().toLowerCase();

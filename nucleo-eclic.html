@@ -1164,14 +1164,14 @@ body.dark .coordinate-card .axis{stroke:var(--ink)}
   <section class="bib-section" id="biblioteca">
     <div class="section-heading">
       <div><p class="eyebrow"><span></span> Biblioteca</p><h2>Manuais, modelos e leituras.</h2></div>
-      <p>Os quatro PDFs do projeto, os cinco CSVs de exemplo e os textos do blog do E-CLIC que explicam o porquê de cada controle.</p>
+      <p id="bib-intro">Os quatro PDFs do projeto, os cinco CSVs de exemplo e os textos do blog do E-CLIC que explicam o porquê de cada controle.</p>
     </div>
     <h3 class="bib-sub">Manuais</h3>
-    <p class="lab-lead"><b>Arquivo único.</b> Os PDFs dos manuais e os CSVs de exemplo ficam nas pastas <code>docs/</code> e <code>modelos/</code> do projeto. Se este arquivo estiver sozinho, esses links não abrem; o resto do site funciona normalmente.</p>
-    <p>Abra o PDF para conferir a tela original. As páginas citadas em cada tópico são as da revisão indicada.</p>
+    <p class="lab-lead"><b>Arquivo único.</b> Os PDFs dos manuais e os CSVs de exemplo não estão incluídos neste arquivo. Se as pastas <code>docs/</code> e <code>modelos/</code> estiverem ao lado dele, os links abrem; se não, o resto do site funciona normalmente.</p>
+    <p id="bib-manuais-p">Abra o PDF para conferir a tela original. As páginas citadas em cada tópico são as da revisão indicada.</p>
     <div class="bib-grid" id="bib-manuais"></div>
     <h3 class="bib-sub">Modelos de planilha</h3>
-    <p>Os arquivos com "Baixar CSV" são os que vieram do projeto. Os demais são montados a partir das colunas descritas nos manuais: confira no sistema antes de usar.</p>
+    <p id="bib-modelos-p">Os arquivos com "Baixar CSV" são os que vieram do projeto. Os demais são montados a partir das colunas descritas nos manuais: confira no sistema antes de usar.</p>
     <div class="bib-grid" id="bib-modelos"></div>
     <h3 class="bib-sub">Listas do projeto</h3>
     <p>As duas listas que aparecem nos filtros do E-CLIC. Use a busca para conferir se um valor já existe antes de cadastrar outro.</p>
@@ -3203,9 +3203,18 @@ body.dark .coordinate-card .axis{stroke:var(--ink)}
     $('#total-disc').textContent = P.disciplinas.length + ' valores';
     $('#total-tipos').textContent = P.tiposDoc.length + ' valores';
     renderChips('disc', P.disciplinas); renderChips('tipos', P.tiposDoc);
+    checarArquivo(uri(P.manuais[0].arq)).then(ajustarTextosBib);
     $('#busca-disc').addEventListener('input', function () { renderChips('disc', P.disciplinas, this.value); });
     $('#busca-tipos').addEventListener('input', function () { renderChips('tipos', P.tiposDoc, this.value); });
     marcarLinksPDF();
+  }
+  function ajustarTextosBib(temPdf) {
+    var intro = $('#bib-intro'), pm = $('#bib-manuais-p'), pmod = $('#bib-modelos-p');
+    if (!intro || !pm || !pmod) return;
+    if (temPdf) return; /* os textos do HTML já valem para o caso com os arquivos */
+    intro.textContent = 'Os quatro manuais do projeto, os modelos de planilha e os textos do blog do E-CLIC que explicam o porquê de cada controle. Os PDFs e os CSVs não são publicados neste site.';
+    pm.textContent = 'As páginas citadas em cada tópico são as da revisão indicada. Os PDFs não são publicados: use o manual que você tem do projeto.';
+    pmod.textContent = 'Os modelos não são publicados, mas o gerador do laboratório monta todos eles com os cabeçalhos dos arquivos do projeto e dos manuais. Confira no sistema antes de usar.';
   }
   function renderChips(id, lista, busca) {
     var q = (busca || '').trim().toLowerCase();

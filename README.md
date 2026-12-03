@@ -14,7 +14,7 @@ O visual e a estrutura seguem o portal "Núcleo · Semestre 2" (`hmconsultoriarp
 | Simulado | 70 questões de múltipla escolha em 7 modos, com justificativa e revisão comentada |
 | Tira-dúvidas | 40 respostas tiradas dos manuais e do FAQ público; o formulário guarda a dúvida no navegador para você copiar e enviar |
 | Vocabulário | 73 termos, com onde aparecem e com o que não confundir |
-| Biblioteca | Os 4 manuais em PDF, os 5 CSVs do projeto, as listas de disciplinas e tipos de documento e leituras do blog do E-CLIC |
+| Biblioteca | Os 4 manuais e os 5 CSVs do projeto (quando as pastas `docs/` e `modelos/` estão presentes), as listas de disciplinas e tipos de documento e leituras do blog do E-CLIC |
 | Laboratório | Gerador de planilhas de carga (CSV em Windows-1252 ou UTF-8), leitor de código, calculadora de indicadores e simulador da janela de horas |
 
 ## Estrutura
@@ -35,9 +35,9 @@ assets/
   data-quiz.js             70 questões
   data-duvidas.js          40 dúvidas respondidas
   data-glossario.js        73 termos
-docs/                      os 4 PDFs do projeto
-modelos/                   os 5 CSVs do projeto
 ```
+
+As pastas `docs/` (4 PDFs) e `modelos/` (5 CSVs) ficam só na cópia local e não são versionadas: estão no `.gitignore`. Sem elas, o site funciona igual e os links dos manuais mostram "PDF fora deste site".
 
 ## Rodar localmente
 
@@ -50,7 +50,7 @@ python3 -m http.server 8080
 
 ## Arquivo único (offline)
 
-`nucleo-eclic.html` tem o site inteiro em um arquivo: CSS, JavaScript e conteúdo embutidos. Baixe e abra com dois cliques; não precisa de servidor nem de internet. Os PDFs e os CSVs ficam de fora (continuam em `docs/` e `modelos/`).
+`nucleo-eclic.html` tem o site inteiro em um arquivo: CSS, JavaScript e conteúdo embutidos. Baixe e abra com dois cliques; não precisa de servidor nem de internet. Os PDFs e os CSVs ficam de fora.
 
 Para regerar depois de editar o conteúdo:
 
@@ -64,7 +64,7 @@ python3 gerar-site-unico.py
 2. Em **Settings > Pages**, em **Build and deployment**, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`.
 3. O endereço fica `https://<seu-usuario>.github.io/<nome-do-repositorio>/`.
 
-O arquivo `.nojekyll` já está na pasta para o GitHub servir tudo como está.
+O arquivo `.nojekyll` já está na pasta para o GitHub servir tudo como está. Todos os caminhos do site são relativos, então ele funciona em qualquer subpasta.
 
 ## Atualizar o conteúdo
 
@@ -75,7 +75,7 @@ Todo o conteúdo está nos arquivos `assets/data-*.js`, em português e sem ferr
 - **Nova dúvida ou termo:** acrescente em `N.duvidas` ou `N.glossario`.
 - **Novo modelo de planilha:** acrescente um objeto em `N.projeto.templates`, com `cabecalho`, `cols` e `exemplo`.
 
-Depois de editar, confira a sintaxe com `node --check assets/app.js` e cada `assets/data-*.js`.
+Depois de editar, confira a sintaxe com `node --check assets/app.js` e cada `assets/data-*.js`, e regere o arquivo único.
 
 ## Fontes
 
@@ -87,4 +87,4 @@ O módulo de Planejamento não tem manual entre os arquivos do projeto: os três
 
 ## Aviso
 
-Material de estudo independente, não é documentação oficial. Os PDFs e CSVs em `docs/` e `modelos/` são documentos do projeto: se o repositório for público, eles ficam acessíveis a qualquer pessoa. Se isso não for desejado, deixe o repositório privado ou remova essas duas pastas e mantenha apenas o conteúdo de estudo.
+Material de estudo independente, não é documentação oficial. Os PDFs e CSVs do projeto não são publicados neste repositório.

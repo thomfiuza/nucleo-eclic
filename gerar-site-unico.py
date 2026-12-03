@@ -15,9 +15,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent
 SAIDA = RAIZ / 'nucleo-eclic.html'
 
 AVISO_PDF = (
-    '<p class="lab-lead"><b>Arquivo único.</b> Os PDFs dos manuais e os CSVs de exemplo '
-    'ficam nas pastas <code>docs/</code> e <code>modelos/</code> do projeto. '
-    'Se este arquivo estiver sozinho, esses links não abrem; o resto do site funciona normalmente.</p>'
+    '<p class="lab-lead"><b>Arquivo único.</b> Os PDFs dos manuais e os CSVs de exemplo não estão '
+    'incluídos neste arquivo. Se as pastas <code>docs/</code> e <code>modelos/</code> estiverem ao '
+    'lado dele, os links abrem; se não, o resto do site funciona normalmente.</p>'
 )
 
 
