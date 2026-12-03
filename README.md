@@ -21,6 +21,8 @@ O visual e a estrutura seguem o portal "Núcleo · Semestre 2" (`hmconsultoriarp
 
 ```
 index.html                 página única
+nucleo-eclic.html          o site inteiro em um arquivo (gerado por gerar-site-unico.py)
+gerar-site-unico.py        script que monta o arquivo único
 assets/
   style.css                base visual (referência "Núcleo")
   style-extra.css          extensões: acento por módulo, laboratório, glossário, biblioteca
@@ -44,6 +46,16 @@ Abra `index.html` direto no navegador ou sirva a pasta:
 ```bash
 python3 -m http.server 8080
 # depois acesse http://localhost:8080
+```
+
+## Arquivo único (offline)
+
+`nucleo-eclic.html` tem o site inteiro em um arquivo: CSS, JavaScript e conteúdo embutidos. Baixe e abra com dois cliques; não precisa de servidor nem de internet. Os PDFs e os CSVs ficam de fora (continuam em `docs/` e `modelos/`).
+
+Para regerar depois de editar o conteúdo:
+
+```bash
+python3 gerar-site-unico.py
 ```
 
 ## Publicar no GitHub Pages
