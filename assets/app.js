@@ -969,6 +969,7 @@
   /* início                                                              */
   /* ------------------------------------------------------------------ */
   function iniciar() {
+    var boot = $('#boot'); if (boot) boot.parentNode.removeChild(boot);
     aplicarTema();
     renderProgresso();
     iniciarTopo();
