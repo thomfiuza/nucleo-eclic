@@ -171,6 +171,16 @@
       <p>Escreva a dúvida e, se quiser, cole o print da tela. Ela fica guardada neste navegador: copie o texto e envie ao administrador do sistema ou ao suporte.</p>
     </div>
     <p class="duv-modo"><span class="stamp">sem login</span> Nada sai do seu navegador. As respostas abaixo vêm dos manuais e do FAQ público do E-CLIC.</p>
+    <div class="busca-duvida">
+      <label class="busca-rot" for="busca-duvida">Descreva sua dúvida com suas palavras</label>
+      <div class="busca-campo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="busca-duvida" placeholder="Ex.: o documento não aparece na lista depois que importei o arquivo" autocomplete="off" aria-describedby="busca-dica">
+        <button type="button" class="ghost" id="busca-limpar" hidden>Limpar</button>
+      </div>
+      <p class="busca-dica" id="busca-dica">Escreva como você falaria: a tela, o que você tentou, a mensagem que apareceu. A busca procura nos tópicos, nas dúvidas respondidas, no vocabulário e nas questões do simulado.</p>
+      <div id="busca-resultados" aria-live="polite"></div>
+    </div>
     <div class="duv-grid">
       <form class="duv-form" id="duv-form" novalidate>
         <div class="duv-linha">

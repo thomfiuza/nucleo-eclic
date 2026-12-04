@@ -358,15 +358,17 @@
       return '<button class="ideia-card termo-card" data-termo="' + i + '"><span class="termo-grupo">' + esc(x.g) + '</span><b>' + esc(x.t) + '</b><span class="ideia-frase">' + esc(x.d) + '</span>' + (x.nao ? '<span class="ideia-meta">não confunda</span>' : '') + '</button>';
     }).join('') : '<p class="duv-vazio">Nenhum termo com esse filtro.</p>';
   }
-  function abrirTermo(i) {
-    var x = vocabLista[i]; if (!x) return;
+  function abrirTermo(i, lista) {
+    var L = lista || vocabLista;
+    var x = L[i]; if (!x) return;
     $('#termo-corpo').innerHTML =
       '<span class="termo-grupo">' + esc(x.g) + '</span><h2 id="termo-titulo">' + esc(x.t) + '</h2><p class="ideia-frase-grande">' + esc(x.d) + '</p>' +
       (x.onde ? '<div class="termo-sec"><h4>Onde aparece</h4><p>' + esc(x.onde) + '</p></div>' : '') +
       (x.nao ? '<div class="termo-sec"><h4>Não confunda</h4><ul class="termo-nao"><li>' + esc(x.nao) + '</li></ul></div>' : '') +
-      '<div class="termo-nav ideia-nav"><button class="ghost" data-termo-nav="-1"' + (i <= 0 ? ' disabled' : '') + '>← anterior</button><span>' + (i + 1) + ' de ' + vocabLista.length + '</span><button class="ghost" data-termo-nav="1"' + (i >= vocabLista.length - 1 ? ' disabled' : '') + '>próximo →</button></div>';
+      '<div class="termo-nav ideia-nav"><button class="ghost" data-termo-nav="-1"' + (i <= 0 ? ' disabled' : '') + '>← anterior</button><span>' + (i + 1) + ' de ' + L.length + '</span><button class="ghost" data-termo-nav="1"' + (i >= L.length - 1 ? ' disabled' : '') + '>próximo →</button></div>';
     abrirDialogo($('#termo-dialog'));
     $('#termo-dialog')._i = i;
+    $('#termo-dialog')._lista = L;
   }
 
   /* ------------------------------------------------------------------ */
@@ -577,6 +579,204 @@
       if (x) { state.duv.splice(+x.getAttribute('data-duv-exclui'), 1); salvar(); renderMinhas(); toast('Dúvida excluída.'); }
     });
     renderDuvidas();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* busca em linguagem livre                                            */
+  /* ------------------------------------------------------------------ */
+  function normalizar(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function compacto(s) { return normalizar(s).replace(/[^a-z0-9]/g, ''); }
+  var PARADAS = {};
+  ('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para com sem sob sobre entre que quem qual quais quando onde como porque porque se mas mais menos muito muita muitos muitas pouco pouca ja ainda so tambem nao sim e ou ao aos meu minha meus minhas seu sua seus suas este esta estes estas esse essa esses essas aquele aquela aqueles aquelas aquilo isso isto eu voce ele ela eles elas me te lhe lhes teu tua teus tuas dele dela deles delas nosso nossa nossos nossas vosso vossa foi era ser sao esta estao estou estamos tem ha pode podem podia deve devem fazer faz fez fazem feito feita feitos feitas faco diz dizer fala falar vejo ver olho olhar clico clicar abro abrir entro entrar saio sair vou vai ficou fica ficar aparece aparecendo apareceu mostra mostrando mostrou tela erro problema duvida questao ajuda ajude saber consigo consegue conseguir precisa precisam quer querem poderia deveria deveriam precisando tentando tentei tentar tento depois antes agora hoje aqui ali entao assim').split(' ').forEach(function (w) { PARADAS[w] = 1; });
+  function radical(t) {
+    if (t.length > 5 && t.slice(-2) === 'es') return t.slice(0, -2);
+    if (t.length > 4 && t.slice(-1) === 's') return t.slice(0, -1);
+    return t;
+  }
+  function termosDe(texto) {
+    var vistos = {}, out = [];
+    normalizar(texto).split(/[^a-z0-9]+/).forEach(function (w) {
+      if (w.length < 3 || PARADAS[w]) return;
+      var r = radical(w);
+      if (!vistos[r]) { vistos[r] = 1; out.push(r); }
+    });
+    return out.slice(0, 12);
+  }
+  function pontua(termo, tit, txt, titC, txtC) {
+    var p = 0, pre = termo.length >= 7 ? termo.slice(0, 6) : null;
+    if (tit.indexOf(termo) >= 0 || titC.indexOf(termo) >= 0) p += 10;
+    else if (pre && (tit.indexOf(pre) >= 0 || titC.indexOf(pre) >= 0)) p += 6;
+    if (txt.indexOf(termo) >= 0 || txtC.indexOf(termo) >= 0) p += 3;
+    else if (pre && (txt.indexOf(pre) >= 0 || txtC.indexOf(pre) >= 0)) p += 1;
+    return p;
+  }
+  var indiceBusca = null;
+  function construirIndice() {
+    if (indiceBusca) return indiceBusca;
+    var idx = [];
+    MODS.forEach(function (m) {
+      N.modulos[m].topicos.forEach(function (t) {
+        var porVista = { conceito: [], passo: [], planilha: [], duvidas: [] }, tudo = [];
+        t.secoes.forEach(function (s) {
+          var txt = [s.t, s.p, (s.lista || []).join(' '), s.alerta, s.nota, (s.passos || []).join(' '), (s.cols || []).join(' '), (s.linhas || []).map(function (l) { return l.join(' '); }).join(' ')].join(' ');
+          porVista[s.v].push(txt); tudo.push(txt);
+        });
+        if (t.tabela) { var tt = [t.tabela.titulo, t.tabela.nota, t.tabela.linhas.map(function (l) { return l.join(' '); }).join(' ')].join(' '); porVista.conceito.push(tt); tudo.push(tt); }
+        if (t.lentes) { var ll = [t.lentes.enxergar, (t.lentes.passo || []).join(' '), t.lentes.dia, t.lentes.trabalho, t.lentes.erro].join(' '); porVista.conceito.push(ll); tudo.push(ll); }
+        var dts = duvidasDoTopico(t.id).map(function (d) { return d.q + ' ' + d.a; }).join(' ');
+        porVista.duvidas.push(dts); tudo.push(dts);
+        var tit = [t.titulo, t.resumo, t.chamada].join(' ');
+        var txtTudo = tudo.join(' ');
+        idx.push({
+          tipo: 'topico', mod: m, topico: t.id, n: t.n, titulo: t.titulo, fonte: t.fonte,
+          tit: normalizar(tit), txt: normalizar(txtTudo), titC: compacto(tit), txtC: compacto(txtTudo),
+          vistas: { conceito: normalizar(porVista.conceito.join(' ')), passo: normalizar(porVista.passo.join(' ')), planilha: normalizar(porVista.planilha.join(' ')), duvidas: normalizar(porVista.duvidas.join(' ')) },
+          orig: { conceito: porVista.conceito.join(' '), passo: porVista.passo.join(' '), planilha: porVista.planilha.join(' '), duvidas: porVista.duvidas.join(' ') }
+        });
+      });
+    });
+    N.duvidas.forEach(function (d) {
+      var txt = d.q + ' ' + d.a;
+      idx.push({ tipo: 'duvida', mod: d.m, topico: d.t, titulo: d.q, fonte: d.fonte, resposta: d.a, tit: normalizar(d.q), txt: normalizar(txt), titC: compacto(d.q), txtC: compacto(txt), original: txt });
+    });
+    N.glossario.forEach(function (x, i) {
+      var txt = [x.t, x.d, x.onde, x.nao].join(' ');
+      idx.push({ tipo: 'termo', indice: i, titulo: x.t, grupo: x.g, definicao: x.d, tit: normalizar(x.t), txt: normalizar(txt), titC: compacto(x.t), txtC: compacto(txt), original: txt });
+    });
+    N.quiz.forEach(function (x) {
+      var txt = [x.q, x.a.join(' '), x.e, x.r].join(' ');
+      idx.push({ tipo: 'quiz', mod: x.m, topico: x.t, titulo: x.q, certa: x.a[x.c], justificativa: x.e, tit: normalizar(x.q), txt: normalizar(txt), titC: compacto(x.q), txtC: compacto(txt), original: txt });
+    });
+    indiceBusca = idx;
+    return idx;
+  }
+  function trecho(orig, norm, termos) {
+    var pos = -1;
+    termos.forEach(function (t) {
+      var p = norm.indexOf(t);
+      if (p < 0 && t.length >= 7) p = norm.indexOf(t.slice(0, 6));
+      if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+    });
+    if (pos < 0) return orig.slice(0, 170);
+    var ini = Math.max(0, pos - 55), fim = Math.min(orig.length, pos + 135);
+    return (ini > 0 ? '…' : '') + orig.slice(ini, fim).trim() + (fim < orig.length ? '…' : '');
+  }
+  function destacar(texto, termos) {
+    var norm = normalizar(texto), marcas = [];
+    termos.forEach(function (t) {
+      var p = norm.indexOf(t), n = 0;
+      while (p >= 0 && n < 6) {
+        var ini = p, fim = p + t.length;
+        while (ini > 0 && /[a-z0-9]/.test(norm.charAt(ini - 1))) ini--;
+        while (fim < norm.length && /[a-z0-9]/.test(norm.charAt(fim))) fim++;
+        marcas.push([ini, fim]);
+        p = norm.indexOf(t, p + t.length); n++;
+      }
+    });
+    if (!marcas.length) return esc(texto);
+    marcas.sort(function (a, b) { return a[0] - b[0]; });
+    var h = '', pos = 0;
+    marcas.forEach(function (mk) {
+      if (mk[0] < pos) return;
+      h += esc(texto.slice(pos, mk[0])) + '<mark>' + esc(texto.slice(mk[0], mk[1])) + '</mark>';
+      pos = mk[1];
+    });
+    return h + esc(texto.slice(pos));
+  }
+  function htmlResultado(a, termos) {
+    var e = a.e;
+    if (e.tipo === 'topico') {
+      return '<div class="busca-card">' +
+        '<div class="busca-card-top"><span class="duv-tag">' + esc(MOD_NOME[e.mod]) + '</span><b>' + esc(e.n + ' · ' + e.titulo) + '</b></div>' +
+        '<p>' + destacar(trecho(e.orig[a.vista], e.vistas[a.vista], termos), termos) + '</p>' +
+        '<div class="busca-card-acoes"><button type="button" class="ghost" data-busca-topico="' + e.mod + ':' + e.topico + ':' + a.vista + '">Abrir tópico →</button><span>' + esc(e.fonte) + '</span></div></div>';
+    }
+    if (e.tipo === 'duvida') {
+      return '<div class="busca-card">' +
+        '<div class="busca-card-top"><span class="duv-tag">' + esc(MOD_NOME[e.mod] || 'Plataforma') + '</span><b>' + destacar(e.titulo, termos) + '</b></div>' +
+        '<p>' + destacar(e.resposta, termos) + '</p>' +
+        '<div class="busca-card-acoes"><span>' + esc(e.fonte) + '</span></div></div>';
+    }
+    if (e.tipo === 'termo') {
+      return '<div class="busca-card">' +
+        '<div class="busca-card-top"><span class="termo-grupo">' + esc(e.grupo) + '</span><b>' + destacar(e.titulo, termos) + '</b></div>' +
+        '<p>' + destacar(e.definicao, termos) + '</p>' +
+        '<div class="busca-card-acoes"><button type="button" class="ghost" data-busca-termo="' + e.indice + '">Abrir ficha →</button></div></div>';
+    }
+    return '<div class="busca-card">' +
+      '<div class="busca-card-top"><span class="duv-tag">' + esc(MOD_NOME[e.mod]) + '</span><b>' + destacar(e.titulo, termos) + '</b></div>' +
+      '<p><b>Certa:</b> ' + destacar(e.certa, termos) + '</p>' +
+      '<p>' + destacar(e.justificativa, termos) + '</p>' +
+      '<div class="busca-card-acoes"><button type="button" class="ghost" data-busca-topico="' + e.mod + ':' + e.topico + ':conceito">Abrir tópico →</button></div></div>';
+  }
+  function renderBusca() {
+    var campo = $('#busca-duvida'), box = $('#busca-resultados');
+    if (!campo || !box) return;
+    var bruto = campo.value.trim();
+    $('#busca-limpar').hidden = !bruto;
+    if (!bruto) { box.innerHTML = ''; return; }
+    var termos = termosDe(bruto);
+    if (!termos.length) {
+      box.innerHTML = '<p class="busca-vazio">Escreva a tela, o passo ou a mensagem que apareceu. Ex.: “senha”, “check-out”, “janela de horas”, “GRD”.</p>';
+      return;
+    }
+    var achados = [];
+    construirIndice().forEach(function (e) {
+      var pontos = 0, cob = 0;
+      termos.forEach(function (t) {
+        var p = pontua(t, e.tit, e.txt, e.titC, e.txtC);
+        if (p > 0) cob++;
+        pontos += p;
+      });
+      if (pontos > 0) {
+        pontos += 20 * (cob / termos.length);
+        var vista = 'conceito', melhor = -1;
+        if (e.tipo === 'topico') {
+          ['conceito', 'passo', 'planilha', 'duvidas'].forEach(function (v) {
+            var s = 0;
+            termos.forEach(function (t) { if (e.vistas[v].indexOf(t) >= 0) s += 3; });
+            if (s > melhor) { melhor = s; vista = v; }
+          });
+        }
+        achados.push({ e: e, pontos: pontos, vista: vista });
+      }
+    });
+    achados.sort(function (a, b) { return b.pontos - a.pontos; });
+    if (!achados.length) {
+      box.innerHTML = '<p class="busca-vazio">Nada encontrado com essas palavras. Tente o nome da tela, do botão ou da mensagem. Se não achar, use o formulário abaixo para guardar a dúvida.</p>';
+      return;
+    }
+    var grupos = [
+      { tipo: 'topico', nome: 'Tópicos', max: 6 },
+      { tipo: 'duvida', nome: 'Dúvidas respondidas', max: 5 },
+      { tipo: 'termo', nome: 'Vocabulário', max: 5 },
+      { tipo: 'quiz', nome: 'Questões do simulado', max: 3 }
+    ];
+    var h = '<p class="busca-total">' + achados.length + (achados.length === 1 ? ' resultado' : ' resultados') + ' para “' + esc(bruto) + '”</p>';
+    grupos.forEach(function (g) {
+      var lista = achados.filter(function (a) { return a.e.tipo === g.tipo; }).slice(0, g.max);
+      if (!lista.length) return;
+      h += '<h4 class="busca-grupo">' + g.nome + '</h4>';
+      lista.forEach(function (a) { h += htmlResultado(a, termos); });
+    });
+    box.innerHTML = h;
+  }
+  function iniciarBusca() {
+    var campo = $('#busca-duvida');
+    if (!campo) return;
+    campo.addEventListener('input', renderBusca);
+    $('#busca-limpar').addEventListener('click', function () { campo.value = ''; renderBusca(); campo.focus(); });
+    $('#busca-resultados').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-busca-topico]');
+      if (b) { var p = b.getAttribute('data-busca-topico').split(':'); irPara(p[0], p[1], p[2]); return; }
+      var t = ev.target.closest('[data-busca-termo]');
+      if (t) {
+        abrirTermo(+t.getAttribute('data-busca-termo'), N.glossario);
+        var s = $('#glossario'); if (s) s.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -913,7 +1113,7 @@
       var tm = t.closest('[data-termo]');
       if (tm) { abrirTermo(+tm.getAttribute('data-termo')); return; }
       var tn = t.closest('[data-termo-nav]');
-      if (tn) { abrirTermo($('#termo-dialog')._i + +tn.getAttribute('data-termo-nav')); return; }
+      if (tn) { var dlg = $('#termo-dialog'); abrirTermo(dlg._i + +tn.getAttribute('data-termo-nav'), dlg._lista || vocabLista); return; }
       var gp = t.closest('[data-grupo]');
       if (gp) { vocabFiltro = gp.getAttribute('data-grupo'); renderVocab(); return; }
     });
@@ -990,6 +1190,7 @@
     renderVocab();
     renderSimRows();
     iniciarDuvidas();
+    iniciarBusca();
     renderBiblioteca();
     iniciarEventos();
   }

@@ -12,7 +12,7 @@ O visual e a estrutura seguem o portal "Núcleo · Semestre 2" (`hmconsultoriarp
 | Trilhas | As sete etapas do kick-off à operação assistida; você escolhe qual é a atual |
 | Estudar | 18 tópicos em 4 módulos, cada um com conceito, passo a passo, planilhas, cinco lentes de leitura, dúvidas e laboratório |
 | Simulado | 70 questões de múltipla escolha em 7 modos, com justificativa e revisão comentada |
-| Tira-dúvidas | 40 respostas tiradas dos manuais e do FAQ público; o formulário guarda a dúvida no navegador para você copiar e enviar |
+| Tira-dúvidas | Busca em linguagem livre ("descreva sua dúvida com suas palavras") que procura nos tópicos, nas 40 respostas dos manuais e do FAQ público, no vocabulário e nas questões do simulado; o formulário guarda a dúvida no navegador para você copiar e enviar |
 | Vocabulário | 73 termos, com onde aparecem e com o que não confundir |
 | Biblioteca | Os 4 manuais e os 5 CSVs do projeto (quando as pastas `docs/` e `modelos/` estão presentes), as listas de disciplinas e tipos de documento e leituras do blog do E-CLIC |
 | Laboratório | Gerador de planilhas de carga (CSV em Windows-1252 ou UTF-8), leitor de código, calculadora de indicadores e simulador da janela de horas |
